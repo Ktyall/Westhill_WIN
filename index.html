@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WIN Planning Hub 2026-27 · Westhill Institute</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16282E;--slate:#54666D;--line:#E2E7E8;--paper:#F1F4F4;--card:#FFFFFF;
+  --jade:#0E7C6B;--gold:#D9952B;--red:#C0563E;
+  --car:#0E7C6B;--sfe:#4F5BB5;--car-soft:#E4F1EE;--sfe-soft:#E9EAF6;
+  --lit:#0E7C6B;--lit-soft:#E4F1EE;--math:#C0563E;--math-soft:#F8E8E3;--atl:#4F5BB5;--atl-soft:#E9EAF6;--other:#54666D;--other-soft:#EEF1F1;--well:#7A5AA6;--well-soft:#ECE6F3;--rest:#B07A3C;--rest-soft:#F3EADA;
+  --shadow:0 1px 2px rgba(22,40,46,.05),0 8px 24px -16px rgba(22,40,46,.25);--r:13px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+.topbar{position:sticky;top:0;z-index:50;background:rgba(241,244,244,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:16px;height:58px}
+.brand{font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--jade);font-weight:600}
+.tabs{display:flex;gap:4px;margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:3px}
+.tabs button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;padding:7px 14px;border-radius:8px;cursor:pointer;color:var(--slate)}
+.tabs button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.hero{padding:42px 0 20px}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600;margin:0 0 12px}
+h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(28px,5vw,46px);line-height:1.04;letter-spacing:-.01em;margin:0 0 12px}
+h1 .yr{color:var(--jade);font-style:italic;font-weight:500}
+.lead{font-size:16px;color:var(--slate);max-width:66ch;margin:0}
+.controls{position:sticky;top:58px;z-index:40;background:rgba(241,244,244,.93);backdrop-filter:blur(8px);padding:11px 0;border-bottom:1px solid var(--line)}
+.controls .wrap{display:flex;flex-wrap:wrap;gap:13px;align-items:center}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;font:inherit;font-size:13px;font-weight:500;padding:8px 13px;cursor:pointer;color:var(--slate)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.ctl{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--slate)}
+.ctl input[type=number]{width:60px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+.ctl .lab{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+main{padding:24px 0 70px}
+.over{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.ostat{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 16px;box-shadow:var(--shadow);border-left:3px solid var(--cc);min-width:120px}
+.ostat .n{font-family:'Fraunces',serif;font-size:23px;font-weight:600;line-height:1}
+.ostat .l{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--slate);margin-top:5px}
+.campus-sec{margin-bottom:34px}
+.campus-head{display:flex;align-items:center;gap:11px;margin:0 0 14px}
+.dot{width:11px;height:11px;border-radius:50%}
+.campus-head h2{font-family:'Fraunces',serif;font-weight:600;font-size:23px;margin:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:14px}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:13px;padding:8px 13px;border-radius:9px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{filter:brightness(1.12)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.danger{background:transparent;border-color:var(--red);color:var(--red)}
+.btn.danger:hover{background:var(--red);color:#fff;filter:none}
+.btn.sm{font-size:12px;padding:6px 10px}
+.muted{font-size:12px;color:var(--slate)}
+.lane{margin-top:16px}
+.lane-h{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:99px}
+.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:940px){.offers{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.offers{grid-template-columns:1fr}}
+.off{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;box-shadow:var(--shadow);border-left:3px solid var(--lc);display:flex;flex-direction:column;gap:8px}
+.off .ttl{font-family:'Fraunces',serif;font-weight:600;font-size:16.5px;line-height:1.15;border:0;border-bottom:1px dashed transparent;background:transparent;width:100%;padding:0;color:var(--ink)}
+.off .ttl:focus{outline:0;border-bottom-color:var(--line)}
+.leads{display:flex;flex-wrap:wrap;gap:5px}
+.lead-chip{font-size:11.5px;background:var(--paper);border:1px solid var(--line);border-radius:99px;padding:2px 6px 2px 9px;display:inline-flex;align-items:center;gap:5px}
+.lead-chip button{border:0;background:transparent;cursor:pointer;color:var(--slate);font-size:13px;padding:0;line-height:1}
+.mini{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mini select,.mini input{font:inherit;font-size:12px;padding:5px 7px;border:1px solid var(--line);border-radius:7px;color:var(--ink);max-width:100%}
+.mini input.room{width:80px}.mini input.capn{width:50px}
+.addlead{font:inherit;font-size:12px;padding:5px 7px;border:1px dashed var(--line);border-radius:7px;color:var(--slate);background:transparent}
+.hint{font-size:11.5px;color:var(--slate);background:var(--atl-soft);border-radius:8px;padding:7px 9px}
+.hint .sk{font-weight:600;color:var(--atl)}
+.stu-chips{display:flex;flex-wrap:wrap;gap:5px}
+.stu-chip{font-size:11px;background:var(--paper);border:1px solid var(--line);border-radius:7px;padding:2px 5px 2px 8px;display:inline-flex;gap:4px;align-items:center}
+.stu-chip button{border:0;background:transparent;color:var(--slate);cursor:pointer;font-size:12px;padding:0;line-height:1}
+.cap{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--slate)}
+.captrack{flex:1;height:7px;background:var(--paper);border-radius:99px;overflow:hidden}
+.capfill{height:100%;background:var(--lc);border-radius:99px}
+.warnote{font-size:11.5px;color:var(--red);font-weight:600}
+.cardfoot{display:flex;align-items:center;gap:8px}
+.del{margin-left:auto;border:0;background:transparent;color:var(--slate);cursor:pointer;font-size:11.5px}
+.del:hover{color:var(--red)}
+.addbtn{border:1px dashed var(--line);background:transparent;color:var(--slate);font:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:9px;cursor:pointer;margin-top:10px}
+.addbtn:hover{border-color:var(--ink);color:var(--ink)}
+.note{font-size:13px;color:var(--slate);background:#FBF6EC;border-left:3px solid var(--gold);padding:11px 14px;border-radius:0 8px 8px 0;margin:16px 0}
+.uploadbox{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:18px}
+.savebar{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--jade);border-radius:12px;box-shadow:var(--shadow);padding:16px 18px;margin-bottom:16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.uploadbox .upttl{font-family:'Fraunces',serif;font-weight:600;font-size:17px}
+.uprow{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:8px 0}
+.uplabel{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--slate);width:96px}
+.upbtn{font:inherit;font-size:12.5px;font-weight:600;padding:8px 12px;border:1px dashed var(--line);border-radius:9px;cursor:pointer;color:var(--ink);background:var(--paper)}
+.upbtn:hover{border-color:var(--jade);color:var(--jade)}
+.note b{color:var(--ink)}
+textarea.io{width:100%;height:120px;font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--line);border-radius:9px;padding:10px;margin-top:8px;display:none}
+/* modal */
+.overlay{position:fixed;inset:0;background:rgba(22,40,46,.45);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:var(--card);border-radius:16px;box-shadow:0 24px 60px -20px rgba(0,0,0,.4);width:560px;max-width:100%;max-height:84vh;display:flex;flex-direction:column;overflow:hidden}
+.modal-h{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.modal-h .mt{font-family:'Fraunces',serif;font-weight:600;font-size:18px}
+.modal-h .mc{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--slate)}
+.modal-h .x{margin-left:auto;border:0;background:transparent;font-size:20px;cursor:pointer;color:var(--slate);line-height:1}
+.modal-f{padding:12px 20px;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.modal-f input,.modal-f select{font:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.modal-f input.search{flex:1;min-width:160px}
+.slist{overflow:auto;padding:6px 12px 12px}
+.srow{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:8px;font-size:13.5px}
+.srow:hover{background:var(--paper)}
+.srow .meta{margin-left:auto;font-size:11.5px;color:var(--slate)}
+.srow.elsewhere{opacity:.65}
+.srow input{width:17px;height:17px;accent-color:var(--jade);cursor:pointer}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+/* export */
+.expgroup{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:13px 16px;box-shadow:var(--shadow);margin-bottom:9px;border-left:3px solid var(--lc)}
+.expgroup .eh{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.expgroup .et{font-family:'Fraunces',serif;font-weight:600;font-size:16px}
+.expgroup .ele{font-size:12px;color:var(--slate)}
+.expgroup ol{margin:8px 0 0;padding-left:20px;font-size:13px;columns:2;column-gap:24px}
+@media(max-width:620px){.expgroup ol{columns:1}}
+.btn:focus-visible,.seg button:focus-visible,.tabs button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+footer{padding:26px 0 60px;border-top:1px solid var(--line);color:var(--slate);font-size:12.5px;margin-top:26px}
+footer b{color:var(--ink)} .gen{font-family:'IBM Plex Mono',monospace;font-size:11px;margin-top:12px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+<div class="topbar"><div class="wrap">
+  <span class="brand">Westhill · WIN Planning</span>
+  <div class="tabs" id="tabs">
+    <button data-t="groups" aria-pressed="true">Groups</button>
+    <button data-t="export" aria-pressed="false">Export</button>
+  </div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">What I Need · Elementary · 2026-27</p>
+  <h1>WIN Planning <span class="yr">Hub</span></h1>
+  <p class="lead">Build each week's groups, choose an ATL and a ready-made activity from the menus, tick students straight onto a group, and put a teacher on each. Add as many groups as you need. Export clean rosters to your Drive folder.</p>
+</div></header>
+
+<div class="controls"><div class="wrap">
+  <div class="seg" id="campusFilter">
+    <button data-c="Cárpatos" aria-pressed="true">Cárpatos</button>
+    <button data-c="Santa Fe" aria-pressed="false">Santa Fe</button>
+  </div>
+  <div class="ctl"><span class="lab">Default group size</span><input type="number" id="gsize" value="7" min="3" max="20"></div>
+</div></div>
+
+<main><div class="wrap" id="view"></div></main>
+
+<footer><div class="wrap">
+  <p><b>Saving and sharing.</b> Groups and placements live in this browser. Use Export to download rosters or copy them into a Google Doc in your folder, and the backup buttons to move your work to another computer.</p>
+  <p><b>New students each season.</b> Replace the student list in the file and the roster updates. The data files differ by campus, so send the updated files and they get rebuilt for you.</p>
+  <p class="gen" id="gen"></p>
+</div></footer>
+
+<script>
+const RAW={"students": {"Cárpatos": [{"g": 1, "cls": "1A", "name": "Jerónimo Alvarez Rubio", "read": 158.0, "math": 148.0, "lang": "ESL high", "sped": true, "interv": false}, {"g": 1, "cls": "1A", "name": "David Compton Gustafson", "read": 149.0, "math": 165.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Sasha Hengel Talayero", "read": 158.0, "math": 165.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Luca Christopher Konold", "read": 149.0, "math": 149.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Sooji Lee", "read": 135.0, "math": 167.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Mia Merelles Sainz", "read": 157.0, "math": 172.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Massimo Neri Biasini", "read": 152.0, "math": 168.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Anne Carla Benny Raymond", "read": 131.0, "math": 150.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Luciana Marcela Rico González", "read": 123.0, "math": 125.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Paolo Valera Ugalde", "read": null, "math": null, "lang": "ESL low", "sped": true, "interv": false}, {"g": 1, "cls": "1A", "name": "Ting Han Yin Tang", "read": 153.0, "math": 179.0, "lang": "ESL high", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Riyah Milan Brigham", "read": 148.0, "math": 149.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Elliot Mc Cullough Carswelll", "read": 155.0, "math": 169.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Jiahn Choi", "read": 143.0, "math": 164.0, "lang": "ESL high", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Lennox James Harris", "read": 170.0, "math": 159.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Yue Wen Liu", "read": 136.0, "math": 149.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Emilia Martínez Rodríguez", "read": 147.0, "math": 161.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Victoria Orozco Ayala", "read": 140.0, "math": 163.0, "lang": "ESL high", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Balthazar Ospina", "read": 139.0, "math": 167.0, "lang": "ESL high", "sped": true, "interv": false}, {"g": 1, "cls": "1B", "name": "Joshua Alexander Snowden", "read": 151.0, "math": 159.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Enrique Vera Echeverría", "read": 134.0, "math": 131.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Charlotte Rose Walsh Vasquez", "read": 157.0, "math": 162.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Yeon Woo Chae", "read": 156.0, "math": 178.0, "lang": "French", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Leonidas Flores de Carrasco Avendaño", "read": 119.0, "math": 126.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Mingyo Jeon", "read": 167.0, "math": 149.0, "lang": "ESL high", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Rylan Glynn Martin", "read": null, "math": null, "lang": "SSL", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Martina Pinado Huertas", "read": 141.0, "math": 168.0, "lang": "ESL high", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Montserrat Sánchez Osorio", "read": 149.0, "math": 161.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Mei Takizawa", "read": 133.0, "math": 167.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Yingyao Wang", "read": 148.0, "math": 186.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Huiyuan Wu Li", "read": 137.0, "math": 157.0, "lang": "ESL low", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Maya Ahmad Rashid", "read": 142.0, "math": 161.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Goncalo Caldeira Dos Santos", "read": 149.0, "math": 163.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Renata Cardenas Sanchez", "read": 173.0, "math": 165.0, "lang": "French Lou", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Marko Collado Sykorova", "read": 168.0, "math": 156.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Ximo Gao", "read": 185.0, "math": 183.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Miranda Jaime Barbosa", "read": 160.0, "math": 176.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Axel David Kimble Velez", "read": 205.0, "math": 197.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Mayra Mestas", "read": 175.0, "math": 195.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Alina Rosetta Nungaray Marchese", "read": 178.0, "math": 169.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Rita Quintero Barquín", "read": 168.0, "math": 186.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Santiago Maximiliano Sánchez Aguirre", "read": 139.0, "math": 157.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Giancarmine Santomauro Montoya", "read": 160.0, "math": 188.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Loto Vanura Hernández", "read": 174.0, "math": 185.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Madelyn Campbell Evans", "read": 161.0, "math": 159.0, "lang": "French Sylvie", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Haoming Feng", "read": 153.0, "math": 158.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Pandora Flores de Carrasco Avendaño", "read": 152.0, "math": 167.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Mei Izumiya", "read": 155.0, "math": 171.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Daeyong Jung", "read": 138.0, "math": 157.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Eduardo Kanno", "read": 175.0, "math": 212.0, "lang": "French Sylvie", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Yuzhou Luo", "read": 154.0, "math": 191.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Cayetana Nuño Vallejo", "read": 154.0, "math": 145.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Carmen June Riemer", "read": 192.0, "math": 189.0, "lang": "French Sylvie", "sped": false, "interv": false}, {"g": 2, "cls": "2C", "name": "Max Andrés Tapia Warren", "read": 174.0, "math": 182.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Mathias Aranda", "read": 133.0, "math": 154.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Olivia Chain", "read": 157.0, "math": 147.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Paola Evia", "read": 135.0, "math": 144.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Landon Harris", "read": 175.0, "math": 177.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "María Jimenez", "read": 162.0, "math": 178.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Mikel Merelles", "read": 175.0, "math": 203.0, "lang": "French", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Thomas Parra", "read": 196.0, "math": 199.0, "lang": "French", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Sofia San Vicente", "read": 183.0, "math": 180.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Alexandría Snowden", "read": 174.0, "math": 161.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Yukun Song", "read": 164.0, "math": 197.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Laura Videira", "read": 153.0, "math": 181.0, "lang": "French", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Nathan Whitteaker", "read": 194.0, "math": 176.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Nico Baechtle", "read": 137.0, "math": 142.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Mariana Evia", "read": 129.0, "math": 130.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Priscila Facciolla", "read": 169.0, "math": 184.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Hao Feng", "read": 162.0, "math": 198.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Ingrid Gustafson", "read": 213.0, "math": 202.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Wu Li", "read": 198.0, "math": 195.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Jacob McCarthy", "read": 221.0, "math": 229.0, "lang": "French", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Isabella Parra", "read": 187.0, "math": 189.0, "lang": "French", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "María José Santomauro", "read": 155.0, "math": 168.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Daniel Videira", "read": 195.0, "math": 187.0, "lang": "French", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Luciana Castillo Orozco", "read": 174.0, "math": 186.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Anna Janet Catherman", "read": null, "math": null, "lang": "SSL", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Sarah Lee", "read": 170.0, "math": 175.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Santiago Mizrahi Bocache", "read": 231.0, "math": 209.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Miguel Angel Rioboo Esquivel", "read": 198.0, "math": 209.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Pavel Sakharnov", "read": 178.0, "math": 197.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Syed Fahim Arshad Bin Syed Sahibulbahri", "read": 222.0, "math": 210.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Isidro Veron Fernandez", "read": 198.0, "math": 205.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Karen Sánchez Aguirre", "read": 207.0, "math": 200.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Zain Ahmad Rashid", "read": 199.0, "math": 186.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Braulio Guevara Hernández", "read": 192.0, "math": 204.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Estefania Hengel Talayero", "read": 200.0, "math": 183.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Wilfred Martinez", "read": 201.0, "math": 204.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Arthur Mazziotti Moreira Pereira", "read": 184.0, "math": 188.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Ignacio Menasalvas Gomez", "read": 189.0, "math": 204.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Valentin Pindado Huertas", "read": 202.0, "math": 214.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Elianna Emmanuelle Walsh Vazquez", "read": 188.0, "math": 180.0, "lang": "FRENCH", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Yiqiao Wu Chen", "read": 194.0, "math": 218.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Ian Alejandro Amador Correa", "read": 177.0, "math": 197.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Victor Frederick Dauber Chang", "read": 197.0, "math": 222.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Margarita Gareeva", "read": 193.0, "math": 196.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Lotfi Hadbi", "read": 202.0, "math": 206.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Luciana L'Hopital Duhart", "read": 198.0, "math": 206.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Catalina Pronzati Lavena", "read": 205.0, "math": 217.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Jackeline Isel Santos Danu", "read": 186.0, "math": 194.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Alexander Lauchlin Singer", "read": 228.0, "math": 223.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Michael Skalny", "read": 197.0, "math": 201.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Maria Paz Antorveza Diaz", "read": 195.0, "math": 203.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Wesley Savage Brandon", "read": 221.0, "math": 224.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Gabriel Brant De Moura", "read": 184.0, "math": 175.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Alejandro Canal Caroprese", "read": 186.0, "math": 207.0, "lang": "French", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Julia L'Hopital Duhart", "read": 202.0, "math": 203.0, "lang": "ESL", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Jade Ruby Martinez", "read": 200.0, "math": 202.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Antonio Renzo Nungaray Marchese", "read": 188.0, "math": 198.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Gabriel Cristian Paredes", "read": 203.0, "math": 199.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Lorenzo Baglioni", "read": 159.0, "math": 182.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Beatriz Catalina Brandon", "read": 174.0, "math": 157.0, "lang": "French Sylvie", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Henry Roland Brauhn", "read": 155.0, "math": 172.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Santiago Castiblanco Mendoza", "read": null, "math": null, "lang": "SSL", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Jerónimo Castillo Orozco", "read": 147.0, "math": 156.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Xi Yue Chen Wang", "read": 151.0, "math": 191.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Gabriel Collado Sykorova", "read": 163.0, "math": 166.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Marianna Gareeva", "read": 172.0, "math": 179.0, "lang": "ESL Josh", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Giorgio Giannone", "read": 158.0, "math": 174.0, "lang": "SSL", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Frediane Rafaela Guimaraes Fragoso", "read": 147.0, "math": 154.0, "lang": "French Lou", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Johanna Morales Luna Polo", "read": 160.0, "math": 161.0, "lang": "ESL Anaid", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Josefina Pronzati Lavena", "read": 142.0, "math": 161.0, "lang": "ESL Anaid", "sped": false, "interv": false}], "Santa Fe": [{"g": 1, "cls": "1A", "name": "Alves Teixeira Murilo", "read": 142.0, "math": 153.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Bastida Morales Polett Simone", "read": 136.0, "math": 146.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Castro Rodriguez Amelia", "read": 132.0, "math": null, "lang": "", "sped": true, "interv": false}, {"g": 1, "cls": "1A", "name": "Gonzalez Rivera Nerea Mari", "read": 128.0, "math": 132.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Lopez Resendez Joaquin", "read": 161.0, "math": 168.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Luna Sabrina Lucia", "read": 163.0, "math": 153.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Nassar Escalera Valentina", "read": 155.0, "math": 159.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Norman Rex Cooper", "read": null, "math": null, "lang": "", "sped": true, "interv": false}, {"g": 1, "cls": "1A", "name": "Uribe Olmedo Marina", "read": 122.0, "math": 134.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1A", "name": "Volkov Semeon", "read": 148.0, "math": 159.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Bastida Morales Sarah Simha", "read": 157.0, "math": 170.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Chen Rosie", "read": 158.0, "math": 174.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Cortina Olguin Diego", "read": 138.0, "math": 163.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Edgreen Hugo", "read": 149.0, "math": 151.0, "lang": "", "sped": true, "interv": false}, {"g": 1, "cls": "1B", "name": "Luis Benjamin Mateo", "read": 143.0, "math": 156.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Mora Bonilla Maximiliano Isaac", "read": 135.0, "math": 154.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Mota Contreras Luhana Sofia", "read": 128.0, "math": 155.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Ortiz Flores Leonardo", "read": 126.0, "math": 139.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Palazzi Valente Mattia", "read": 134.0, "math": 155.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1B", "name": "Consuelo Colin Gonzalez Mia", "read": 134.0, "math": 145.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Acosta Trujillo Joaquin", "read": 137.0, "math": 161.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Christo Simoes Bastos Alice", "read": 133.0, "math": 155.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Liao Yixuan", "read": null, "math": 136.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Malagon Bejarano Gabriel Kinich", "read": 139.0, "math": 158.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Orea Santamaria Renee Isabella", "read": 135.0, "math": 161.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Rergis Orduña Guillermo Andre", "read": 169.0, "math": 157.0, "lang": "", "sped": false, "interv": false}, {"g": 1, "cls": "1C", "name": "Vojvodic Schiappa-Pietra Lena", "read": 142.0, "math": 153.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Aird Pauls Emilie Florence", "read": 158.0, "math": 186.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Altamura Orozco Aranza", "read": 150.0, "math": 175.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Cortina Olguin Alfredo", "read": null, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "De Albuquerque Chaccur Lucas", "read": 164.0, "math": 164.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Delgado Vega Emilio", "read": 156.0, "math": 156.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Garcia Gonzalez Rodrigo", "read": 139.0, "math": 154.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "González Acevedo José María", "read": 153.0, "math": 171.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Gonzalez Rivera Eduardo", "read": 150.0, "math": 165.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Lima Leone Maria Sophia", "read": 163.0, "math": 174.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Mora Bonilla Gustavo Andres", "read": 127.0, "math": 126.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Park Sia", "read": 146.0, "math": 165.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Vasquez Ibarra Nicole", "read": 134.0, "math": 168.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2A", "name": "Velarde Martinez Roman Gilberto", "read": 175.0, "math": 198.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Alday Muñoz Antonella", "read": 150.0, "math": 180.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Ascar Marco", "read": 146.0, "math": 155.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Batllori Del Campo Lucas", "read": 165.0, "math": 177.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Constantine Stephanos Nicolas", "read": 165.0, "math": 166.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Cuellar Games Patricio", "read": 151.0, "math": 177.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Gomez Del Campo Aranda Fatima", "read": 142.0, "math": 153.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Regalado Lemaitre Nicole", "read": 156.0, "math": 165.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Rodriguez Plascencia Regina", "read": 151.0, "math": 165.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Rollins Eliza Jane", "read": 166.0, "math": 166.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Romero Deveze Rodrigo", "read": 149.0, "math": 168.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Sabochick Alexander", "read": 169.0, "math": 185.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Velazquez Camacho Alejandro", "read": 154.0, "math": 146.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "Vojvodic Schiappa-Pietra Piero", "read": 128.0, "math": 151.0, "lang": "", "sped": false, "interv": false}, {"g": 2, "cls": "2B", "name": "YiHeng Leo", "read": 136.0, "math": 197.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Alves Teixeira Cecilia", "read": 170.0, "math": 174.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Alencaster Mejia Eric", "read": 165.0, "math": 181.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Benavides Velazquez Ian Samuel", "read": 193.0, "math": 214.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Cohen Isaac George Laham", "read": 175.0, "math": 187.0, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3A", "name": "Froehlich Zastrow Bernardo", "read": 175.0, "math": 189.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Gonzalez Acevedo Gregorio Antonio", "read": 183.0, "math": 190.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Hochstrasser Yohanness Alexandra", "read": 165.0, "math": 180.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Luna Daniel Alexander", "read": 204.0, "math": 195.0, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3A", "name": "Luna Baez Emma Sofia", "read": 157.0, "math": 167.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Olivera Moreno Leonardo", "read": 181.0, "math": 187.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Rodriguez Maciel Regina", "read": 193.0, "math": 203.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Roh Sana", "read": 176.0, "math": 172.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Sandoval Rodriguez Santiago", "read": 187.0, "math": 181.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3A", "name": "Taborda Montoya Matias Ivan", "read": 171.0, "math": 178.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Albiztegui Ortiz Mikel", "read": 154.0, "math": 173.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Amancio Olivares Olivia", "read": 201.0, "math": 204.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Espinosa Ortiz Alonso", "read": 199.0, "math": 209.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Fernandez Islas Camila", "read": null, "math": null, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3B", "name": "Garcia Mills Diego", "read": 163.0, "math": 183.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Lecona Morelos Renata", "read": 162.0, "math": 184.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Nassar Escalera Mikaela", "read": 164.0, "math": 190.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Olivas Mendivil Christian Ragnar", "read": 200.0, "math": 190.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Pacheco Rozas Luca Matteo", "read": 181.0, "math": 186.0, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3B", "name": "Pinzon Hernandez Jacobo", "read": 153.0, "math": 180.0, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3B", "name": "Romero Nasta Loreanna", "read": 156.0, "math": 179.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Ruiz Aristizabal Jeronimo", "read": 178.0, "math": 192.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3B", "name": "Villagarcia Del Rio Emilia", "read": 165.0, "math": 189.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Barajas Johnael", "read": 183.0, "math": 190.0, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3C", "name": "Chen Ryan", "read": 200.0, "math": 206.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Cortina Olguin Sofia", "read": 196.0, "math": 199.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Gomez Del Campo Aranda Sebastian", "read": 167.0, "math": 177.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Gonzalez Mendoza Joaquin Alejandro", "read": 202.0, "math": 201.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Gordoa Ortega Sofia", "read": 213.0, "math": 203.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Gutierrez Rodriguez Aida", "read": 175.0, "math": 178.0, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3C", "name": "Liu Qinshi", "read": 195.0, "math": 210.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Luna Sandoval Gabriel Alejandro", "read": 195.0, "math": 201.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Perez Weber Alexa", "read": 170.0, "math": 178.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Rinehart Colin", "read": 199.0, "math": 189.0, "lang": "", "sped": false, "interv": false}, {"g": 3, "cls": "3C", "name": "Velazquez Camacho Leonardo", "read": 173.0, "math": 198.0, "lang": "", "sped": true, "interv": false}, {"g": 3, "cls": "3C", "name": "Villagarcia Del Rio Oliver Vicente", "read": 178.0, "math": 189.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Alabath Alfaro Maximiliano", "read": 177.0, "math": 193.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Alfan Del Moral Paula", "read": 177.0, "math": 199.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Alvarez Tierrablanca Ismael Isaac", "read": 165.0, "math": 192.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Amancio Olivares Pablo", "read": 198.0, "math": 213.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Calvo Barbosa Maria Laura", "read": 208.0, "math": 207.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Colucci Medina Juana", "read": 161.0, "math": 187.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Constantine Theodore Anthony", "read": 189.0, "math": 175.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Elenes Sosa Renata", "read": 199.0, "math": 191.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Gordoa Ortega Leonardo", "read": 205.0, "math": 216.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Mello Vieira Gabriela", "read": 216.0, "math": 226.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Micheletti Roberto Carlos", "read": 160.0, "math": 189.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4A", "name": "Tapia Alvarez Jorge Fernando", "read": 195.0, "math": 205.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Espinosa Vazquez Luis Alejandro", "read": 158.0, "math": 175.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Farfan Ruiz Mariana", "read": 166.0, "math": 190.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Ferraez Igartua Lorenza", "read": 152.0, "math": 187.0, "lang": "", "sped": true, "interv": false}, {"g": 4, "cls": "4B", "name": "Garcia Gonzalez Pablo", "read": 194.0, "math": 193.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Hangnilo Moosso Thy Philippe Maxime", "read": 205.0, "math": 211.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Lomeli Garcia Briones Pablo", "read": 189.0, "math": 201.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Martinez Magallon Kei", "read": 196.0, "math": 190.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Oliveira Soresini Lisa", "read": 214.0, "math": 202.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Pantin Sienna Taylor", "read": 186.0, "math": 182.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Rodriguez Maciel Ana", "read": 173.0, "math": 204.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Rubio Sanchez Constanza", "read": 183.0, "math": 187.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Velarde Martinez Luis Gilberto", "read": 205.0, "math": 202.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Viana Veraldo Anna", "read": 192.0, "math": 195.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "Yang Yunxi", "read": 190.0, "math": 215.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4B", "name": "De Sandoval Vega Oscar", "read": 167.0, "math": 175.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Caliman Corazin Enrico", "read": 205.0, "math": 215.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Delgadillo De Luna Patricio Guillermo", "read": 190.0, "math": 217.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Delgado Vega Sofia", "read": 153.0, "math": 207.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Espinosa Vazquez Nicole", "read": 161.0, "math": 180.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Garcia Mills Ana Paula", "read": 165.0, "math": 182.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Gonzalez Rivera Ainara", "read": 171.0, "math": 182.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Luis Josefina Milagros", "read": 207.0, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Memun Bross Alberto", "read": null, "math": 201.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Palazzi Valente Margherita", "read": 181.0, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Pavan Lomenso Villanueva Angelina", "read": null, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Rinehart Simon", "read": 210.0, "math": 202.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Rodriguez Gonzalez Mariangela", "read": null, "math": 201.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Wang Leo", "read": 214.0, "math": 213.0, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Yarto Hernandez Oliver William", "read": null, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 4, "cls": "4C", "name": "Ye Boyang", "read": 219.0, "math": 231.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Acosta Trujillo Mar", "read": 206.0, "math": 199.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Aird Pauls Luna May", "read": 206.0, "math": 201.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Alcantara Gomez Martin Alfonso", "read": 197.0, "math": 203.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Contreras Chavez Diego", "read": 200.0, "math": 215.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Delgado Sandoval Mateo Nicolas", "read": 199.0, "math": 203.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Doudarev Katherine Alexeevna", "read": 210.0, "math": 205.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Gomez Kapustina Anna Sofía", "read": 208.0, "math": 212.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Kim Seoah", "read": 229.0, "math": 215.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Lopez Ochoa Cesar Augusto", "read": 186.0, "math": 199.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Prates Oliveira Miguel", "read": 208.0, "math": 217.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Ramos Carlos Albeiro", "read": 193.0, "math": 204.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Walker Elliot", "read": 213.0, "math": 220.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5A", "name": "Wolburg Rodriguez Andrea Paloma", "read": 209.0, "math": 205.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Bastos Christo Simoes Arthur", "read": 175.0, "math": 203.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Biscaro Zanetti Bernardo", "read": 231.0, "math": 227.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Cervantes Garcia La Sienra Alejandro", "read": 204.0, "math": 198.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Di Giovanni De Freitas Mauro", "read": 185.0, "math": 210.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Doudarev Zoe Alexeevna", "read": 197.0, "math": 206.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Esparza Rodea Ximena Fernanda", "read": 207.0, "math": 195.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Gallo Mila", "read": 209.0, "math": 199.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Herrmann Pierri Lorenzo", "read": 222.0, "math": 225.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Liao Yihang", "read": 182.0, "math": 206.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Soto Vorano Valentino", "read": 180.0, "math": 197.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Tripodi Ines", "read": 171.0, "math": 176.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Wang Cecilia", "read": 217.0, "math": 206.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5B", "name": "Yanez Monserratt Isaias Alessandro", "read": 210.0, "math": 211.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Albiztegui Ortiz Emilio", "read": 192.0, "math": 208.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Eijesser-Hermant Antonella", "read": 206.0, "math": 200.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Gonzalez Flores Alexander", "read": null, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Junquera Bastidas Martin", "read": 194.0, "math": 210.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Kocinski Kylie Addison", "read": 207.0, "math": 203.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Lima Leone Gustavo", "read": 201.0, "math": 211.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Lopez Aguilar Isaac Alejandro", "read": 196.0, "math": 202.0, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Norman Ruby Louis", "read": null, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Treviño De Lille Pamela", "read": null, "math": null, "lang": "", "sped": false, "interv": false}, {"g": 5, "cls": "5C", "name": "Volkov Stanislav", "read": 189.0, "math": 205.0, "lang": "", "sped": false, "interv": false}]}, "staff": {"Cárpatos": [{"name": "Sarah Rachel Smith", "cat": "Leader", "spec": "School Director", "opt": true}, {"name": "Sylvia Morales Gutiérrez Topete", "cat": "Leader", "spec": "SEP Coordinator", "opt": false}, {"name": "Mónica González Aréchaga González Blanco", "cat": "Leader", "spec": "SEP Coordinator", "opt": false}, {"name": "María del Rocío De la Iglesia Talayero", "cat": "Leader", "spec": "PYP Coordinator", "opt": true}, {"name": "Cameron Troy Parker", "cat": "Leader", "spec": "Vice Principal", "opt": true}, {"name": "Bárbara del Carmen Lozano Menéndez", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "María de Guadalupe Martagón", "cat": "Homeroom 1-5", "spec": "Intervention", "opt": false}, {"name": "Diana Sánchez Ponce", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "André Marcotte", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Edith López López", "cat": "Homeroom 1-5", "spec": "Intervention", "opt": false}, {"name": "Rosa Lira Gómez", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Freeman Austin Elam", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Martha del Carmen Delgado Velázquez", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Denitza Duran", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Alejandra Michelle Posadas Yañez", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Giovani Fanara", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Guilúu Tessie Bala Escoto", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Sandra Ann Kolae", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Maria de Montserrat Huacuja de la Torre", "cat": "Specialist", "spec": "Art", "opt": false}, {"name": "María Asunción Bardales Celorio", "cat": "Specialist", "spec": "Drama", "opt": false}, {"name": "Noé Sarmiento Rosales", "cat": "Specialist", "spec": "Music", "opt": false}, {"name": "Raul Jair Lira Tovaar", "cat": "Specialist", "spec": "Technology", "opt": false}, {"name": "Brenda Isabel Páez", "cat": "Specialist", "spec": "Library/Reading", "opt": false}, {"name": "Reyes Patiño Montoya", "cat": "Specialist", "spec": "Sports & PE", "opt": false}, {"name": "Mariana Martin Lozano", "cat": "Specialist", "spec": "Spanish language", "opt": false}, {"name": "Joeffrey Espíritu Viernes", "cat": "Specialist", "spec": "English language", "opt": false}, {"name": "Lou-Anna Camille Renault", "cat": "Specialist", "spec": "French", "opt": false}, {"name": "Jacqueline Marie Ross", "cat": "Leader", "spec": "Instructional Coach", "opt": false}, {"name": "Daniela Platas", "cat": "SPED", "spec": "Learning support", "opt": false}, {"name": "Andrea Villegas del Angel", "cat": "SPED", "spec": "Learning support (counselor/SPED)", "opt": true}, {"name": "Montserrat Mariscal Rivón", "cat": "SPED", "spec": "Learning support", "opt": false}, {"name": "Maria Elena Flores Jauregui", "cat": "SPED", "spec": "Learning support", "opt": false}], "Santa Fe": [{"name": "Sian Martine Cieslar", "cat": "Leader", "spec": "Vice Principal", "opt": true}, {"name": "Elizabeth Ruiz Ontiveros", "cat": "Leader", "spec": "SEP Coordinator", "opt": false}, {"name": "María del Rocío Alvarez Díaz", "cat": "Leader", "spec": "SEP Coordinator", "opt": false}, {"name": "Paulina Ruíz", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Keria Limón", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Kendra Day", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Tania Bucio García", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Liz de Montserrat Reyes", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Andre Marcotte", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Velia Granados Fuentes", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Rian Takanami", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Rosa Adriana Vertti Garza", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Claudia Huerta Ramírez", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Maribel Morelos García", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Jon Peterson", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Edna León Peña", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Sylvia Alejandra Ochoa Gurza", "cat": "Homeroom 1-5", "spec": "Homeroom", "opt": false}, {"name": "Ayari Torres", "cat": "Specialist", "spec": "Art", "opt": false}, {"name": "Marco Antonio Capilla García", "cat": "Specialist", "spec": "Drama", "opt": false}, {"name": "Bertha Tania Pérez Fuentes", "cat": "Specialist", "spec": "Music", "opt": false}, {"name": "Blanca Estela Rodríguez Garrido", "cat": "Specialist", "spec": "Technology", "opt": false}, {"name": "Melisa Azucena Salcedo Gómez", "cat": "Specialist", "spec": "Library/Reading", "opt": false}, {"name": "Mario Ivan Lugo", "cat": "Specialist", "spec": "Sports & PE", "opt": false}, {"name": "María Fernanda García Amezquita.", "cat": "Specialist", "spec": "Sports & PE", "opt": false}, {"name": "Leida Xiunelly Arvizu Miranda", "cat": "Specialist", "spec": "Sports & PE", "opt": false}, {"name": "Paola Flavia Vorano Hernández", "cat": "Specialist", "spec": "Music", "opt": false}, {"name": "Jahzeel Balderas Pérez", "cat": "Specialist", "spec": "Spanish language", "opt": false}, {"name": "Julie Eddi Sidauy", "cat": "Specialist", "spec": "English language", "opt": false}, {"name": "Kory Kramer", "cat": "Specialist", "spec": "English language", "opt": false}, {"name": "Judith Emeline Moosso thy", "cat": "Specialist", "spec": "French", "opt": false}, {"name": "Paulina Ortíz", "cat": "Leader", "spec": "Instructional Coach", "opt": false}, {"name": "Erika Leonor Pérez", "cat": "Leader", "spec": "Student Success Lead", "opt": false}, {"name": "Verónica Pretelín Ortiz", "cat": "SPED", "spec": "Learning support (counselor/SPED)", "opt": true}, {"name": "Mara Elizabeth Segoviano Sandoval", "cat": "SPED", "spec": "Learning support", "opt": false}, {"name": "Natalia Stella Nadal Rosas", "cat": "SPED", "spec": "Learning support", "opt": false}, {"name": "Ana María Wulf Orellana", "cat": "SPED", "spec": "Learning support", "opt": false}]}}, SEED_GROUPS=[{"id": "CAR-G01", "campus": "Cárpatos", "type": "Literacy", "title": "Literacy L1", "cap": 7, "room": "", "atl": "", "level": "1", "leads": []}, {"id": "CAR-G02", "campus": "Cárpatos", "type": "Literacy", "title": "Literacy L2", "cap": 7, "room": "", "atl": "", "level": "2", "leads": []}, {"id": "CAR-G03", "campus": "Cárpatos", "type": "Literacy", "title": "Literacy L3", "cap": 7, "room": "", "atl": "", "level": "3", "leads": []}, {"id": "CAR-G04", "campus": "Cárpatos", "type": "Literacy", "title": "Literacy L4", "cap": 7, "room": "", "atl": "", "level": "4", "leads": []}, {"id": "CAR-G05", "campus": "Cárpatos", "type": "Math", "title": "Math L1", "cap": 7, "room": "", "atl": "", "level": "1", "leads": []}, {"id": "CAR-G06", "campus": "Cárpatos", "type": "Math", "title": "Math L2", "cap": 7, "room": "", "atl": "", "level": "2", "leads": []}, {"id": "CAR-G07", "campus": "Cárpatos", "type": "Math", "title": "Math L3", "cap": 7, "room": "", "atl": "", "level": "3", "leads": []}, {"id": "CAR-G08", "campus": "Cárpatos", "type": "Math", "title": "Math L4", "cap": 7, "room": "", "atl": "", "level": "4", "leads": []}, {"id": "CAR-G09", "campus": "Cárpatos", "type": "ATL", "title": "Running Dictation", "cap": 8, "room": "", "atl": "Communication", "level": "", "leads": []}, {"id": "CAR-G10", "campus": "Cárpatos", "type": "ATL", "title": "Chess & Strategy", "cap": 7, "room": "", "atl": "Thinking", "level": "", "leads": []}, {"id": "CAR-G11", "campus": "Cárpatos", "type": "ATL", "title": "Teamwork Games", "cap": 8, "room": "", "atl": "Social", "level": "", "leads": []}, {"id": "CAR-G12", "campus": "Cárpatos", "type": "ATL", "title": "Goal-Setting Journals", "cap": 7, "room": "", "atl": "Self-management", "level": "", "leads": []}, {"id": "CAR-G13", "campus": "Cárpatos", "type": "ATL", "title": "Mini Research Projects", "cap": 7, "room": "", "atl": "Research", "level": "", "leads": []}, {"id": "SFE-G01", "campus": "Santa Fe", "type": "Literacy", "title": "Literacy L1", "cap": 7, "room": "", "atl": "", "level": "1", "leads": []}, {"id": "SFE-G02", "campus": "Santa Fe", "type": "Literacy", "title": "Literacy L2", "cap": 7, "room": "", "atl": "", "level": "2", "leads": []}, {"id": "SFE-G03", "campus": "Santa Fe", "type": "Literacy", "title": "Literacy L3", "cap": 7, "room": "", "atl": "", "level": "3", "leads": []}, {"id": "SFE-G04", "campus": "Santa Fe", "type": "Literacy", "title": "Literacy L4", "cap": 7, "room": "", "atl": "", "level": "4", "leads": []}, {"id": "SFE-G05", "campus": "Santa Fe", "type": "Math", "title": "Math L1", "cap": 7, "room": "", "atl": "", "level": "1", "leads": []}, {"id": "SFE-G06", "campus": "Santa Fe", "type": "Math", "title": "Math L2", "cap": 7, "room": "", "atl": "", "level": "2", "leads": []}, {"id": "SFE-G07", "campus": "Santa Fe", "type": "Math", "title": "Math L3", "cap": 7, "room": "", "atl": "", "level": "3", "leads": []}, {"id": "SFE-G08", "campus": "Santa Fe", "type": "Math", "title": "Math L4", "cap": 7, "room": "", "atl": "", "level": "4", "leads": []}, {"id": "SFE-G09", "campus": "Santa Fe", "type": "ATL", "title": "Running Dictation", "cap": 8, "room": "", "atl": "Communication", "level": "", "leads": []}, {"id": "SFE-G10", "campus": "Santa Fe", "type": "ATL", "title": "Chess & Strategy", "cap": 7, "room": "", "atl": "Thinking", "level": "", "leads": []}, {"id": "SFE-G11", "campus": "Santa Fe", "type": "ATL", "title": "Teamwork Games", "cap": 8, "room": "", "atl": "Social", "level": "", "leads": []}, {"id": "SFE-G12", "campus": "Santa Fe", "type": "ATL", "title": "Goal-Setting Journals", "cap": 7, "room": "", "atl": "Self-management", "level": "", "leads": []}, {"id": "SFE-G13", "campus": "Santa Fe", "type": "ATL", "title": "Mini Research Projects", "cap": 7, "room": "", "atl": "Research", "level": "", "leads": []}], IDEAS={"Thinking": [{"n": "Chess & strategy games", "h": "Learn and play; talk through one strong move each round.", "s": ["Thinking", "Self-management"]}, {"n": "Would-you-rather debates", "h": "Pose a dilemma; pick a side and justify it.", "s": ["Thinking", "Communication"]}, {"n": "Build challenges", "h": "Build to a constraint, like a bridge that holds a book.", "s": ["Thinking", "Social"]}, {"n": "Brain teasers & puzzles", "h": "Rotating logic puzzles, tangrams, riddles.", "s": ["Thinking"]}, {"n": "Genius hour", "h": "Each child pursues one question across the block.", "s": ["Thinking", "Research", "Self-management"]}, {"n": "Escape-room puzzles", "h": "Solve a chain of clues to escape.", "s": ["Thinking", "Social"]}, {"n": "Tinkering & take-apart", "h": "Safely open and explore old gadgets.", "s": ["Thinking", "Research"]}, {"n": "Unplugged coding", "h": "Sequences, if-then games, logic grids, no screens.", "s": ["Thinking"]}, {"n": "Invent-a-game", "h": "Design and test the rules of a brand new game.", "s": ["Thinking", "Social", "Communication"]}, {"n": "Math games & number talks", "h": "Dice, cards, and mental-math challenges.", "s": ["Thinking"]}], "Social": [{"n": "Cooperative board games", "h": "Win or lose together, not against each other.", "s": ["Social", "Communication"]}, {"n": "Buddy reading", "h": "Older and younger kids paired to read aloud.", "s": ["Social", "Communication"]}, {"n": "Collaborative mural", "h": "One big artwork the group adds to each week.", "s": ["Social"]}, {"n": "Improv & drama games", "h": "Short, silly, low-stakes scenes and warm-ups.", "s": ["Social", "Communication"]}, {"n": "Circle & role-play", "h": "Act out and resolve everyday situations.", "s": ["Social", "Self-management"]}, {"n": "Team-building challenges", "h": "Cup stacking, human knot, group tasks.", "s": ["Social"]}, {"n": "Kindness club", "h": "Plan small acts of kindness around the school.", "s": ["Social", "Self-management"]}, {"n": "Culture show-and-share", "h": "Share food, music, and traditions from home.", "s": ["Social", "Communication"]}, {"n": "Peer mentoring", "h": "Older students coach younger ones on a skill.", "s": ["Social", "Communication"]}, {"n": "Group cooking (no-cook)", "h": "Make a simple shared snack together.", "s": ["Social", "Self-management"]}], "Communication": [{"n": "Running dictation", "h": "Read, remember, run, dictate, write, in teams of four.", "s": ["Communication", "Social", "Self-management", "Thinking"]}, {"n": "Storytelling with story dice", "h": "Roll prompts and build a story together.", "s": ["Communication", "Thinking"]}, {"n": "Reader's theatre", "h": "Rehearse and perform a short script, no memorising.", "s": ["Communication", "Social"]}, {"n": "Podcast / radio show", "h": "Plan and record a short audio segment.", "s": ["Communication", "Research"]}, {"n": "Teach the group", "h": "Each child teaches one small thing they know.", "s": ["Communication"]}, {"n": "Show and tell plus", "h": "Present an object, then field questions.", "s": ["Communication"]}, {"n": "Debate club", "h": "Simple structured debates on fun motions.", "s": ["Communication", "Thinking"]}, {"n": "Class blog / newspaper", "h": "Write and publish short pieces.", "s": ["Communication", "Research"]}, {"n": "Sign language & gestures", "h": "Learn to communicate without words.", "s": ["Communication", "Self-management"]}, {"n": "Public-speaking games", "h": "Tongue twisters and quick impromptu talks.", "s": ["Communication"]}], "Self-management": [{"n": "Goal-setting journals", "h": "Set a weekly goal and check it the next week.", "s": ["Self-management"]}, {"n": "Mindfulness & movement", "h": "Breathing, stretching, and simple yoga.", "s": ["Self-management"]}, {"n": "Beat-the-timer routines", "h": "Short timed challenges that build focus.", "s": ["Self-management", "Thinking"]}, {"n": "Systems & organisation", "h": "Tidy binders, planners, and desks; build the habit.", "s": ["Self-management"]}, {"n": "Gratitude & reflection circle", "h": "A quick weekly share-out.", "s": ["Self-management", "Social"]}, {"n": "Habit trackers", "h": "Build and follow one small habit over the block.", "s": ["Self-management"]}, {"n": "Calm-down toolkit", "h": "Make and practise self-regulation tools.", "s": ["Self-management"]}, {"n": "Time-management games", "h": "Plan and beat a simple schedule.", "s": ["Self-management", "Thinking"]}, {"n": "Growth-mindset challenges", "h": "Try hard things and celebrate effort.", "s": ["Self-management"]}, {"n": "Gardening & plant care", "h": "Tend something weekly with responsibility.", "s": ["Self-management", "Research"]}], "Research": [{"n": "Passion-topic research", "h": "Find and share facts on a chosen topic.", "s": ["Research", "Thinking"]}, {"n": "Fact or fake?", "h": "Spot real versus made-up claims; how do we check?", "s": ["Research", "Thinking"]}, {"n": "Nature journaling", "h": "Observe, sketch, and note the outdoors.", "s": ["Research", "Self-management"]}, {"n": "Maker / STEM investigations", "h": "Simple, repeatable hands-on experiments.", "s": ["Research", "Thinking"]}, {"n": "Library scavenger hunts", "h": "Find information against a set of clues.", "s": ["Research", "Self-management"]}, {"n": "Map & geography club", "h": "Explore places and build maps.", "s": ["Research", "Thinking"]}, {"n": "Animal experts", "h": "Research and present on a chosen animal.", "s": ["Research", "Communication"]}, {"n": "Inventors & inventions", "h": "Investigate how everyday things were invented.", "s": ["Research", "Thinking"]}, {"n": "Survey & data", "h": "Ask a question, gather answers, chart the results.", "s": ["Research", "Thinking"]}, {"n": "History detectives", "h": "Investigate a mystery from the past.", "s": ["Research", "Communication"]}]};
+let STUDENTS=load("win2-students", JSON.parse(JSON.stringify(RAW.students)));
+let STAFF=load("win2-staff", JSON.parse(JSON.stringify(RAW.staff)));
+const FOLDER="https://drive.google.com/drive/folders/1Q141-7Tc9z7PKDZ_-Jy-kqs_I0-z7D2E";
+const CK={"Cárpatos":"car","Santa Fe":"sfe"};
+const TYPES=["Literacy","Math","ATL","Wellbeing","Restorative","Other"];
+const TC={"Literacy":"lit","Math":"math","ATL":"atl","Wellbeing":"well","Restorative":"rest","Other":"other"};
+["Cárpatos","Santa Fe"].forEach(c=>{const pre=c==="Cárpatos"?"CAR":"SFE";[["Wellbeing","Socio-emotional skills"],["Restorative","Restorative time"]].forEach((d,k)=>{if(!SEED_GROUPS.some(g=>g.campus===c&&g.type===d[0]))SEED_GROUPS.push({id:pre+"-X"+k,campus:c,type:d[0],title:d[1],cap:7,room:"",atl:"",level:"",leads:[]});});});
+const ATLS=["Thinking","Social","Communication","Self-management","Research"];
+const IDEA_BY_NAME={}; Object.keys(IDEAS).forEach(a=>IDEAS[a].forEach(it=>IDEA_BY_NAME[it.n]={...it,atl:a}));
+function load(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v==null?f:v;}catch(e){return f;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function saveWorkFile(){
+  const payload={app:"win-hub",v:1,date:new Date().toISOString(),settings,groups,placements,students:STUDENTS,staff:STAFF};
+  const blob=new Blob([JSON.stringify(payload)],{type:"application/json"});
+  const u=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=u;a.download="WIN-progress-"+new Date().toISOString().slice(0,10)+".json";a.click();URL.revokeObjectURL(u);
+}
+function loadWorkObj(o){
+  if(o.students){STUDENTS=o.students;save("win2-students",STUDENTS);}
+  if(o.staff){STAFF=o.staff;save("win2-staff",STAFF);}
+  if(o.groups){groups=o.groups;save("win2-groups",groups);}
+  if(o.placements){placements=o.placements;save("win2-place",placements);}
+  if(o.settings){settings=o.settings;save("win2-set",settings);const gi=document.getElementById("gsize");if(gi)gi.value=settings.gsize;}
+}
+let showUpload=false, upMsg="";
+function _clean(s){return s==null?"":String(s).replace(/\s+/g,' ').trim();}
+function _tcase(s){s=_clean(s);return (s&&s===s.toUpperCase())?s.toLowerCase().replace(/(^|\s|-)([\p{L}])/gu,(m,a,b)=>a+b.toUpperCase()):s;}
+function _num(v){if(v==null||v==="")return null;const n=parseFloat(v);return isNaN(n)?null:Math.round(n*10)/10;}
+function _rows(ws){return XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:null});}
+function _findCols(rows){
+  const c={};let mx=0;
+  for(let ri=0;ri<Math.min(rows.length,5);ri++){const row=rows[ri]||[];
+    for(let ci=0;ci<row.length;ci++){const v=row[ci];if(v==null||v==="")continue;const h=_clean(v).toLowerCase();
+      const set=k=>{if(c[k]==null)c[k]=ci;};
+      if(h.indexOf("spd")===0||h.indexOf("sped program")>=0){set("sped");mx=Math.max(mx,ri);}
+      else if(h==="intervention"){set("interv");mx=Math.max(mx,ri);}
+      else if(h==="lb class"){set("lang");mx=Math.max(mx,ri);}
+      else if(h.indexOf("reading fall")>=0){set("read");mx=Math.max(mx,ri);}
+      else if(h.indexOf("math fall")>=0){set("math");mx=Math.max(mx,ri);}
+      else if(h.indexOf("last name")>=0){set("last");mx=Math.max(mx,ri);}
+    }}
+  if(c.last==null)c.last=0;c.first=c.last+1;
+  return {c,start:mx+1};
+}
+function parseStudentsWB(wb){
+  const out=[];
+  wb.SheetNames.forEach(nm=>{
+    if(!/^[1-5][A-C]$/.test(nm.trim()))return;
+    const rows=_rows(wb.Sheets[nm]);const {c,start}=_findCols(rows);
+    for(let ri=start;ri<rows.length;ri++){const r=rows[ri]||[];
+      const last=_clean(r[c.last]),first=_clean(r[c.first]);
+      if(!last||["name","last name","group","first name"].indexOf(last.toLowerCase())>=0)continue;
+      const sped=c.sped!=null?_clean(r[c.sped]):"";
+      out.push({g:+nm.trim()[0],cls:nm.trim(),name:_tcase((first+" "+last).trim()),
+        read:c.read!=null?_num(r[c.read]):null,math:c.math!=null?_num(r[c.math]):null,
+        lang:c.lang!=null?_clean(r[c.lang]):"",sped:!!sped&&sped.toUpperCase()!=="NEW STUDENT",interv:false});
+    }});
+  return out;
+}
+const _GRADE=/(1st|2nd|3rd|4th|5th|elementary|1\s*[-.]+\s*5)/i;
+const _PRES=/(transition|ps1|ps2|tps2|\bpk\b|\bps\b|maternal|preschool|\bk\b)/i;
+function _categorize(role,pos){
+  const rl=role.toLowerCase(),p=pos.toLowerCase();
+  if(/admission|finance|systems|nurse|assistant/.test(p))return null;
+  if(/director|vice principal|coordinator|coach|student success lead/.test(p)||rl==="director"||rl==="coordinator"){
+    let spec="Leadership",opt=false;
+    if(p.indexOf("coach")>=0)spec="Instructional Coach";
+    else if(p.indexOf("success")>=0)spec="Student Success Lead";
+    else if(p.indexOf("pyp")>=0){spec="PYP Coordinator";opt=true;}
+    else if(rl.indexOf("sep")>=0||p.indexOf("sep")>=0)spec="SEP Coordinator";
+    else if(p.indexOf("vice principal")>=0){spec="Vice Principal";opt=true;}
+    else if(p.indexOf("director")>=0){spec="School Director";opt=true;}
+    return ["Leader",spec,opt];
+  }
+  if(rl.indexOf("sped teacher")>=0)return ["SPED","Learning support",false];
+  if(rl==="counselor")return p.indexOf("sped")>=0?["SPED","Learning support (counselor/SPED)",true]:null;
+  if(rl.indexOf("homeroom teacher")>=0){
+    if(p.indexOf("intervention")>=0)return ["Homeroom 1-5","Intervention",false];
+    if(_GRADE.test(p))return ["Homeroom 1-5","Homeroom",false];
+    return null;
+  }
+  if(rl.indexOf("specialist teacher")>=0){
+    if(p.indexOf("lifeguard")>=0||p.indexOf("sub teacher")>=0)return null;
+    if(_PRES.test(p)&&!_GRADE.test(p))return null;
+    let spec="Specialist";const map=[["art","Art"],["music","Music"],["drama","Drama"],["ict","Technology"],["library","Library/Reading"],["pe","Sports & PE"],["swim","Sports & PE"],["esl","English language"],["ssl","Spanish language"],["french","French"]];
+    for(const m of map){if(p.indexOf(m[0])>=0){spec=m[1];break;}}
+    return ["Specialist",spec,false];
+  }
+  return null;
+}
+function parseStaffWB(wb){
+  const best={};
+  wb.SheetNames.forEach(nm=>{
+    const low=nm.toLowerCase();let campus=null;
+    if(low.indexOf("carpatos")>=0||low.indexOf("cárpatos")>=0)campus="Cárpatos";
+    else if(low.indexOf("santa fe")>=0)campus="Santa Fe";
+    if(!campus)return;
+    const m=nm.match(/(20\d\d)\s*-\s*20\d\d/);const year=m?+m[1]:-1;
+    if(!best[campus]||year>best[campus].year)best[campus]={nm,year};
+  });
+  const parsed={};
+  Object.keys(best).forEach(campus=>{
+    const rows=_rows(wb.Sheets[best[campus].nm]),pool=[],seen={};
+    rows.forEach(r=>{r=r||[];
+      const role=_clean(r[1]),pos=_clean(r[2]),name=_tcase((_clean(r[3])+" "+_clean(r[4])).trim());
+      if(!name||name.toLowerCase().indexOf("vacante")>=0||["name last name","name last","last name"].indexOf(name.toLowerCase())>=0)return;
+      const cat=_categorize(role,pos);if(!cat||seen[name])return;
+      seen[name]=1;pool.push({name,cat:cat[0],spec:cat[1],opt:cat[2]});
+    });
+    parsed[campus]=pool;
+  });
+  return parsed;
+}
+let groups=load("win2-groups",SEED_GROUPS);
+let placements=load("win2-place",{});
+let settings=load("win2-set",{gsize:7});
+let tab="groups", camp="Cárpatos";
+let openStudentsFor=null, panelQ="", panelGrade="";
+document.getElementById("gsize").value=settings.gsize;
+
+function campuses(){return [camp];}
+const sid=(campus,i)=>campus+"#"+i;
+function stu(id){const a=id.split("#");return STUDENTS[a[0]][+a[1]];}
+function placed(gid){return Object.values(placements).filter(v=>v===gid).length;}
+function leadCounts(campus){const c={};groups.filter(g=>g.campus===campus).forEach(g=>g.leads.forEach(l=>c[l]=(c[l]||0)+1));return c;}
+function rosterOf(gid){const g=groups.find(x=>x.id===gid);const out=[];STUDENTS[g.campus].forEach((s,i)=>{if(placements[sid(g.campus,i)]===gid)out.push({s,id:sid(g.campus,i)});});return out;}
+function groupTitle(gid){const g=groups.find(x=>x.id===gid);return g?g.title:"";}
+let _staffOpts={};
+function staffOpts(campus){if(!_staffOpts[campus])_staffOpts[campus]=STAFF[campus].map(a=>`<option value="${a.name.replace(/"/g,'&quot;')}">${a.name} · ${a.spec}</option>`).join("");return _staffOpts[campus];}
+let dirty=new Set();
+function refreshCard(gid){const g=groups.find(x=>x.id===gid);const el=document.getElementById("card-"+gid);if(g&&el)el.outerHTML=groupCard(g);}
+function refreshOverview(){const el=document.getElementById("overview");if(el)el.outerHTML=overview();}
+function closeStudentModal(){const ov=document.querySelector(".overlay");if(ov)ov.remove();openStudentsFor=null;dirty.forEach(refreshCard);refreshOverview();dirty.clear();}
+
+function overview(){
+  let h='<div class="over" id="overview">';
+  campuses().forEach(campus=>{
+    const cc=CK[campus],n=STUDENTS[campus].length,T=settings.gsize;
+    const need=Math.ceil(n/T),built=groups.filter(g=>g.campus===campus).length;
+    const pl=STUDENTS[campus].filter((s,i)=>placements[sid(campus,i)]).length;
+    const ad=STAFF[campus].length,lead=new Set();groups.filter(g=>g.campus===campus).forEach(g=>g.leads.forEach(l=>lead.add(l)));
+    h+=`<div class="ostat" style="--cc:var(--${cc})"><div class="n">${n}</div><div class="l">${campus} students</div></div>
+        <div class="ostat" style="--cc:var(--${cc})"><div class="n">${pl}/${n}</div><div class="l">placed</div></div>
+        <div class="ostat" style="--cc:var(--${cc})"><div class="n">${built}<span style="font-size:13px;color:var(--slate)"> / ~${need}</span></div><div class="l">groups / needed</div></div>
+        <div class="ostat" style="--cc:var(--${cc})"><div class="n">${lead.size}/${ad}</div><div class="l">teachers assigned</div></div>`;
+  });
+  return h+'</div>';
+}
+function activityHint(g){
+  const it=IDEA_BY_NAME[g.title];if(!it)return"";
+  return `<div class="hint">${it.h} <span class="sk">${it.s.join(" · ")}</span></div>`;
+}
+function groupCard(g){
+  const cc=TC[g.type],lc=leadCounts(g.campus),p=placed(g.id),warns=[];
+  if(g.leads.length===0)warns.push("No teacher");
+  g.leads.forEach(l=>{if(lc[l]>1)warns.push(l.split(" ")[0]+" leads "+lc[l]);});
+  if(p>(+g.cap||0))warns.push("Over cap");
+  const roster=rosterOf(g.id);
+  const assigned=new Set();groups.filter(x=>x.campus===g.campus).forEach(x=>x.leads.forEach(l=>assigned.add(l)));
+  const teacherOpts=STAFF[g.campus].filter(a=>!assigned.has(a.name)).map(a=>`<option value="${a.name.replace(/"/g,'&quot;')}">${a.name} · ${a.spec}</option>`).join("");
+  let titleField=`<input class="ttl" value="${(g.title||'').replace(/"/g,'&quot;')}" data-change="title" data-gid="${g.id}">`;
+  let atlControls="";
+  if(g.type==="ATL"){
+    const isCustom=g.custom||(g.title&&!IDEA_BY_NAME[g.title]);
+    const actOpts=Object.keys(IDEAS).map(a=>`<optgroup label="${a}">`+IDEAS[a].map(it=>`<option value="${it.n.replace(/"/g,'&quot;')}" ${(!isCustom&&g.title===it.n)?'selected':''}>${it.n}</option>`).join("")+`</optgroup>`).join("");
+    titleField="";
+    atlControls=`<div class="mini">
+      <select data-change="activity" data-gid="${g.id}"><option value="">Choose an activity...</option>${actOpts}<option value="__custom" ${isCustom?'selected':''}>Custom (type your own)</option></select>
+    </div>
+    ${isCustom?`<input class="ttl" style="font-size:15px" value="${(g.title||'').replace(/"/g,'&quot;')}" placeholder="Name your activity" data-change="title" data-gid="${g.id}">`:''}
+    <div class="mini"><span class="muted">ATL skill</span><select data-change="atl" data-gid="${g.id}"><option value="">none</option>${ATLS.map(s=>`<option ${g.atl===s?'selected':''}>${s}</option>`).join("")}</select></div>
+    ${activityHint(g)}`;
+  }
+  return `<div class="off" id="card-${g.id}" style="--lc:var(--${cc})">
+    ${titleField}
+    ${atlControls}
+    <div class="leads">${g.leads.map(l=>`<span class="lead-chip">${l}<button data-act="rmlead" data-gid="${g.id}" data-lead="${l.replace(/"/g,'&quot;')}">×</button></span>`).join("")||'<span class="muted">no teacher yet</span>'}</div>
+    <select class="addlead" data-change="addlead" data-gid="${g.id}"><option value="">+ assign teacher</option>${teacherOpts}</select>
+    <div class="stu-chips">${roster.map(o=>`<span class="stu-chip">${o.s.name.split(" ")[0]} <span class="muted">G${o.s.g}</span><button data-act="rmstu" data-sid="${o.id}">×</button></span>`).join("")||'<span class="muted">no students yet</span>'}</div>
+    <button class="btn ghost sm" data-act="students" data-gid="${g.id}">＋ Add / choose students</button>
+    <div class="mini"><span class="muted">Cap</span><input class="capn" type="number" min="1" max="20" value="${g.cap}" data-change="cap" data-gid="${g.id}"><span class="muted">Room</span><input class="room" type="text" value="${(g.room||'').replace(/"/g,'&quot;')}" placeholder="room" data-change="room" data-gid="${g.id}"></div>
+    <div class="cap"><span class="captrack"><span class="capfill" style="width:${Math.min(100,p/(+g.cap||1)*100)}%"></span></span><span>${p}/${g.cap}</span></div>
+    <div class="cardfoot">${warns.length?`<div class="warnote">${warns.join(" · ")}</div>`:'<span></span>'}<button class="del" data-act="delgroup" data-gid="${g.id}">delete</button></div>
+  </div>`;
+}
+function renderGroups(){
+  let h=overview();
+  h+=`<div class="toolbar">
+    <button class="btn sm" data-act="toggleup">Update rosters</button>
+    <button class="btn ghost sm" data-act="savework">Save my work</button>
+    <button class="btn ghost sm" data-act="io" data-io="io-g">Backup / share menu</button>
+    <button class="btn danger sm" data-act="clearall">Clear all</button>
+    <span class="muted">Everything saves in this browser.</span>
+  </div><textarea class="io" id="io-g"></textarea>`;
+  h+=`<div class="uploadbox" style="display:${showUpload?'block':'none'}">
+    <div class="upttl">Update rosters from Excel</div>
+    <p class="muted" style="margin:2px 0 12px">Upload your spreadsheets and the names refresh everywhere. Keep the same columns and tabs as the current files; extra rows are fine.</p>
+    <div class="uprow"><span class="uplabel">Student data</span>
+      <label class="upbtn">Cárpatos file<input type="file" accept=".xlsx" data-up="stu-car" hidden></label>
+      <label class="upbtn">Santa Fe file<input type="file" accept=".xlsx" data-up="stu-sfe" hidden></label></div>
+    <div class="uprow"><span class="uplabel">Staff roster</span>
+      <label class="upbtn">Staff file (both campuses)<input type="file" accept=".xlsx" data-up="staff" hidden></label></div>
+    <div class="uprow"><button class="btn ghost sm" data-act="revertdata">Revert to built-in data</button>
+      <span class="muted">${upMsg||"Replacing student data clears that campus's current placements."}</span></div>
+  </div>`;
+  campuses().forEach(campus=>{
+    const cc=CK[campus];
+    h+=`<section class="campus-sec"><div class="campus-head"><span class="dot" style="background:var(--${cc})"></span><h2>${campus}</h2></div>`;
+    TYPES.forEach(type=>{
+      const list=groups.filter(g=>g.campus===campus&&g.type===type);
+      h+=`<div class="lane"><div class="lane-h"><span class="tag" style="background:var(--${TC[type]}-soft);color:var(--${TC[type]})">${type==="Literacy"||type==="Math"?type+" (intervention)":type==="Wellbeing"?"Wellbeing (SPED-led)":type}</span><span class="muted">${list.length} group${list.length===1?'':'s'} · ${list.reduce((a,g)=>a+(+g.cap||0),0)} seats</span></div>`;
+      if(list.length) h+=`<div class="offers">${list.map(groupCard).join("")}</div>`;
+      else h+=`<p class="muted">No ${type} groups yet.</p>`;
+      h+=`<button class="addbtn" data-act="addtype" data-type="${type}" data-campus="${campus}">＋ Add ${type==="ATL"?"an ATL club":type==="Wellbeing"?"a wellbeing workshop":type==="Restorative"?"a restorative group":type==="Other"?"another group":"a "+type.toLowerCase()+" group"}</button></div>`;
+    });
+    const lead=new Set();groups.filter(g=>g.campus===campus).forEach(g=>g.leads.forEach(l=>lead.add(l)));
+    const free=STAFF[campus].filter(a=>!lead.has(a.name));
+    h+=`<div class="note"><b>${free.length} teachers not yet assigned</b> on this campus: ${free.map(a=>a.name).join(", ")||"none"}.</div></section>`;
+  });
+  if(openStudentsFor) h+=studentModal();
+  return h;
+}
+function studentModal(){
+  const g=groups.find(x=>x.id===openStudentsFor);if(!g)return"";
+  return `<div class="overlay" data-act="overlayclick"><div class="modal">
+    <div class="modal-h"><span class="mt">${g.title||"Group"}</span><span class="mc" id="modal-count">${placed(g.id)}/${g.cap}</span><button class="x" data-act="closemodal">×</button></div>
+    <div class="modal-f">
+      <input class="search" id="pq" placeholder="Search ${g.campus} students..." value="${panelQ.replace(/"/g,'&quot;')}" data-change="p-q">
+      <select data-change="p-grade"><option value="">All grades</option>${[1,2,3,4,5].map(x=>`<option value="${x}" ${panelGrade==x?'selected':''}>Grade ${x}</option>`).join("")}</select>
+    </div>
+    <div class="slist" id="spanel-list">${panelRows(g)}</div>
+    <div class="modal-foot"><button class="btn sm" data-act="closemodal">Done</button></div>
+  </div></div>`;
+}
+function panelRows(g){
+  const campus=g.campus;
+  const rows=STUDENTS[campus].map((s,i)=>({s,id:sid(campus,i)}))
+    .filter(o=>!placements[o.id]||placements[o.id]===g.id)
+    .filter(o=>!panelGrade||o.s.g==panelGrade)
+    .filter(o=>!panelQ||o.s.name.toLowerCase().includes(panelQ.toLowerCase()));
+  return rows.map(o=>{
+    const here=placements[o.id]===g.id;
+    return `<label class="srow"><input type="checkbox" data-change="ptoggle" data-sid="${o.id}" data-gid="${g.id}" ${here?'checked':''}>
+      <span>${o.s.name}</span><span class="meta">G${o.s.g} · ${o.s.cls}</span></label>`;
+  }).join("")||'<p class="muted" style="padding:10px">No students left to add. Everyone matching is already in a group.</p>';
+}
+function fillPanel(){
+  const g=groups.find(x=>x.id===openStudentsFor);if(!g)return;
+  const el=document.getElementById("spanel-list");if(el)el.innerHTML=panelRows(g);
+  const mc=document.getElementById("modal-count");if(mc)mc.textContent=placed(g.id)+"/"+g.cap;
+}
+
+/* EXPORT (unchanged logic) */
+function renderExport(){
+  let h=`<div class="savebar">
+    <div><div class="upttl">Save your work</div><p class="muted" style="margin:2px 0 0">At the end of a session, save a file. Next time, load it to pick up exactly where you left off. This is how you survive a refresh or a new day.</p></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap">
+      <button class="btn sm" data-act="savework">Save my work to a file</button>
+      <label class="btn ghost sm" style="cursor:pointer">Load my work from a file<input type="file" accept=".json" data-load="work" hidden></label>
+    </div>
+    <div class="muted" style="flex-basis:100%">${upMsg||""}</div>
+  </div>
+  <div class="toolbar">
+    <a class="btn ghost sm" href="${FOLDER}" target="_blank" rel="noopener">Open Drive folder ↗</a>
+    <span class="muted">Below: download a .doc per campus and drop it in the folder, or copy it into a new Google Doc.</span>
+  </div>`;
+  campuses().forEach(campus=>{
+    const cc=CK[campus];
+    h+=`<section class="campus-sec"><div class="campus-head"><span class="dot" style="background:var(--${cc})"></span><h2>${campus}</h2>
+      <span style="margin-left:auto;display:flex;gap:8px">
+        <button class="btn sm" data-act="copydoc" data-campus="${campus}">Copy for Google Doc</button>
+        <button class="btn ghost sm" data-act="downloaddoc" data-campus="${campus}">Download .doc</button>
+      </span></div>`;
+    TYPES.forEach(type=>groups.filter(g=>g.campus===campus&&g.type===type).forEach(g=>{
+      const roster=rosterOf(g.id);
+      h+=`<div class="expgroup" style="--lc:var(--${TC[type]})"><div class="eh"><span class="et">${g.title||"Untitled ATL club"}</span><span class="ele">${g.leads.join(", ")||"no teacher"} · ${roster.length}/${g.cap}${g.room?" · "+g.room:""}</span></div>
+      ${roster.length?`<ol>${roster.map(o=>`<li>${o.s.name} <span class="muted">G${o.s.g}</span></li>`).join("")}</ol>`:'<p class="muted" style="margin:6px 0 0">No students yet.</p>'}</div>`;
+    }));
+    const un=STUDENTS[campus].map((s,i)=>({s,id:sid(campus,i)})).filter(o=>!placements[o.id]);
+    h+=`<div class="note"><b>${un.length} students not yet in a group.</b> ${un.slice(0,40).map(o=>o.s.name).join(", ")}${un.length>40?"…":""}</div></section>`;
+  });
+  return h;
+}
+function docHTML(campus){let h=`<h1>WIN Groups · ${campus} · 2026-27</h1>`;
+  TYPES.forEach(type=>groups.filter(g=>g.campus===campus&&g.type===type).forEach(g=>{const r=rosterOf(g.id);
+    h+=`<h2>${g.title||"Untitled ATL club"}</h2><p><b>Teacher:</b> ${g.leads.join(", ")||"___"} &nbsp; <b>Room:</b> ${g.room||"___"} &nbsp; <b>Size:</b> ${r.length}/${g.cap}</p>`;
+    h+=r.length?("<ol>"+r.map(o=>`<li>${o.s.name} (G${o.s.g}, ${o.s.cls})</li>`).join("")+"</ol>"):"<p>(no students yet)</p>";}));
+  return h;}
+function docText(campus){let t=`WIN GROUPS · ${campus} · 2026-27\n\n`;
+  TYPES.forEach(type=>groups.filter(g=>g.campus===campus&&g.type===type).forEach(g=>{const r=rosterOf(g.id);
+    t+=`${g.title||"Untitled ATL club"}\nTeacher: ${g.leads.join(", ")||"___"}   Room: ${g.room||"___"}   Size: ${r.length}/${g.cap}\n`;
+    t+=(r.length?r.map((o,k)=>`  ${k+1}. ${o.s.name} (G${o.s.g})`).join("\n"):"  (no students yet)")+"\n\n";}));
+  return t;}
+
+/* actions */
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;const a=b.dataset;
+  switch(a.act){
+    case "addtype":{const c=a.campus;const pre=c==="Cárpatos"?"CAR":"SFE";
+      const cnt=groups.filter(g=>g.campus===c&&g.type===a.type).length+1;
+      const title=a.type==="Literacy"?"Literacy L"+cnt:a.type==="Math"?"Math L"+cnt:a.type==="ATL"?"":a.type==="Wellbeing"?"Wellbeing group":a.type==="Restorative"?"Restorative group":"New group";
+      groups.push({id:pre+"-G"+Date.now().toString().slice(-5),campus:c,type:a.type,title,cap:settings.gsize,room:"",atl:"",level:"",leads:[]});
+      save("win2-groups",groups);render();break;}
+    case "delgroup":{if(!confirm("Delete this group? Its students become unplaced."))return;
+      Object.keys(placements).forEach(k=>{if(placements[k]===a.gid)delete placements[k];});
+      groups=groups.filter(g=>g.id!==a.gid);save("win2-groups",groups);save("win2-place",placements);render();break;}
+    case "rmlead":{const g=groups.find(x=>x.id===a.gid);g.leads=g.leads.filter(l=>l!==a.lead);save("win2-groups",groups);render();break;}
+    case "rmstu":{const gid=placements[a.sid];delete placements[a.sid];save("win2-place",placements);if(gid)refreshCard(gid);refreshOverview();break;}
+    case "students":{openStudentsFor=a.gid;panelQ="";panelGrade="";dirty=new Set();const w=document.createElement("div");w.innerHTML=studentModal();if(w.firstElementChild)document.body.appendChild(w.firstElementChild);break;}
+    case "closemodal":{closeStudentModal();break;}
+    case "overlayclick":{if(e.target===b)closeStudentModal();break;}
+    case "io":{const t=document.getElementById(a.io);const show=t.style.display==="none"||!t.style.display;t.style.display=show?"block":"none";
+      if(show){t.value=JSON.stringify(a.io==="io-b"?{groups,placements}:groups,null,1);t.focus();t.select();try{navigator.clipboard.writeText(t.value);}catch(e){}}break;}
+    case "resetg":{if(confirm("Reset to the starter menu? Placements stay.")){groups=JSON.parse(JSON.stringify(SEED_GROUPS));save("win2-groups",groups);render();}break;}
+    case "toggleup":{showUpload=!showUpload;upMsg="";render();break;}
+    case "savework":{saveWorkFile();break;}
+    case "clearall":{if(confirm("Start over? This clears every group and all student placements and resets the group size to 7. Your uploaded student and staff rosters stay loaded. This cannot be undone.")){groups=JSON.parse(JSON.stringify(SEED_GROUPS));placements={};settings={gsize:7};save("win2-groups",groups);save("win2-place",placements);save("win2-set",settings);const gi=document.getElementById("gsize");if(gi)gi.value=7;showUpload=false;upMsg="";render();}break;}
+    case "revertdata":{if(confirm("Revert to the rosters built into this file? Uploaded names are dropped and placements are cleared.")){localStorage.removeItem("win2-students");localStorage.removeItem("win2-staff");STUDENTS=JSON.parse(JSON.stringify(RAW.students));STAFF=JSON.parse(JSON.stringify(RAW.staff));placements={};save("win2-place",placements);groups.forEach(g=>{const set=new Set(STAFF[g.campus].map(a=>a.name));g.leads=g.leads.filter(l=>set.has(l));});save("win2-groups",groups);upMsg="Reverted to the built-in rosters.";render();}break;}
+    case "copydoc":{const t=docText(a.campus);navigator.clipboard.writeText(t).then(()=>alert("Copied "+a.campus+" groups. Paste into a new Google Doc in your folder.")).catch(()=>alert("Copy failed. Use Download .doc instead."));break;}
+    case "downloaddoc":{const blob=new Blob(["<html><head><meta charset='utf-8'></head><body>"+docHTML(a.campus)+"</body></html>"],{type:"application/msword"});
+      const u=URL.createObjectURL(blob);const l=document.createElement("a");l.href=u;l.download="WIN-groups-"+a.campus.replace(/\s/g,"")+".doc";l.click();URL.revokeObjectURL(u);break;}
+  }
+});
+document.addEventListener("change",e=>{
+  const el=e.target.closest("[data-change]");if(!el)return;const a=el.dataset,k=a.change;
+  if(k==="cap"){groups.find(g=>g.id===a.gid).cap=+el.value||1;save("win2-groups",groups);refreshCard(a.gid);}
+  else if(k==="room"){groups.find(g=>g.id===a.gid).room=el.value;save("win2-groups",groups);}
+  else if(k==="title"){groups.find(g=>g.id===a.gid).title=el.value;save("win2-groups",groups);}
+  else if(k==="addlead"){if(el.value){const g=groups.find(g=>g.id===a.gid);if(!g.leads.includes(el.value))g.leads.push(el.value);save("win2-groups",groups);render();}}
+  else if(k==="atl"){const g=groups.find(x=>x.id===a.gid);g.atl=el.value;save("win2-groups",groups);refreshCard(a.gid);}
+  else if(k==="activity"){const g=groups.find(x=>x.id===a.gid);if(el.value==="__custom"){g.custom=true;}else if(el.value){g.custom=false;g.title=el.value;const it=IDEA_BY_NAME[el.value];if(it)g.atl=it.atl;}save("win2-groups",groups);refreshCard(a.gid);}
+  else if(k==="ptoggle"){const gid=a.gid,id=a.sid,g=groups.find(x=>x.id===gid);
+    if(el.checked){if(placed(gid)>=(+g.cap||0)&&placements[id]!==gid){alert("That group is full ("+g.cap+").");el.checked=false;return;}const prev=placements[id];if(prev&&prev!==gid)dirty.add(prev);placements[id]=gid;dirty.add(gid);}
+    else {delete placements[id];dirty.add(gid);}
+    save("win2-place",placements);fillPanel();}
+  else if(k==="p-grade"){panelGrade=el.value;fillPanel();}
+});
+document.addEventListener("input",e=>{const el=e.target.closest('[data-change="p-q"]');if(el){panelQ=el.value;fillPanel();}});
+document.addEventListener("change",e=>{
+  const ld=e.target.closest('[data-load="work"]');if(!ld||!ld.files||!ld.files[0])return;
+  const file=ld.files[0],reader=new FileReader();
+  reader.onload=()=>{try{const o=JSON.parse(reader.result);if(o.app!=="win-hub"&&!o.groups)throw 0;loadWorkObj(o);upMsg="Loaded your saved work"+(o.date?" from "+o.date.slice(0,10):"")+". You're back where you left off.";render();}catch(err){upMsg="That file could not be read. Use a file saved by this page.";render();}};
+  reader.readAsText(file);
+});
+document.addEventListener("change",async e=>{
+  const up=e.target.closest("[data-up]");if(!up||!up.files||!up.files[0])return;
+  const kind=up.dataset.up,file=up.files[0];
+  if(typeof XLSX==="undefined"){upMsg="Could not load the spreadsheet reader. Check your connection and reload.";showUpload=true;render();return;}
+  try{
+    const wb=XLSX.read(await file.arrayBuffer(),{type:"array"});
+    if(kind==="staff"){
+      const parsed=parseStaffWB(wb),got=Object.keys(parsed);
+      if(!got.length){upMsg="No staff tabs found. The file needs a Cárpatos tab and a Santa Fe tab.";showUpload=true;render();return;}
+      got.forEach(c=>STAFF[c]=parsed[c]);
+      got.forEach(c=>{const set=new Set(STAFF[c].map(a=>a.name));groups.forEach(g=>{if(g.campus===c)g.leads=g.leads.filter(l=>set.has(l));});});
+      save("win2-staff",STAFF);save("win2-groups",groups);
+      upMsg="Staff updated: "+got.map(c=>c+" "+STAFF[c].length).join(", ")+".";
+    }else{
+      const campus=kind==="stu-car"?"Cárpatos":"Santa Fe";
+      const list=parseStudentsWB(wb);
+      if(!list.length){upMsg="No students found. Check this is the "+campus+" data file with the class tabs.";showUpload=true;render();return;}
+      STUDENTS[campus]=list;
+      Object.keys(placements).forEach(k=>{if(k.split("#")[0]===campus)delete placements[k];});
+      save("win2-students",STUDENTS);save("win2-place",placements);
+      upMsg=campus+" students updated: "+list.length+" loaded. "+campus+" placements were cleared.";
+    }
+    showUpload=true;render();
+  }catch(err){upMsg="Could not read that file. Make sure it's the .xlsx with the same tabs and columns.";showUpload=true;render();}
+});
+
+function render(){
+  document.getElementById("view").innerHTML = tab==="groups"?renderGroups():renderExport();
+}
+document.getElementById("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.t;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});
+document.getElementById("campusFilter").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;camp=b.dataset.c;[...e.currentTarget.children].forEach(x=>x.setAttribute("aria-pressed",x===b?"true":"false"));render();});
+document.getElementById("gsize").addEventListener("input",e=>{settings.gsize=Math.max(3,Math.min(20,+e.target.value||7));save("win2-set",settings);render();});
+document.getElementById("gen").textContent="Built "+new Date().toISOString().slice(0,10)+" · internal · Westhill leadership";
+render();
+</script>
+</body>
+</html>
